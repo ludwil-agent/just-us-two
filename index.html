@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JustUsTwo 💞 — a tiny social network for exactly two people</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff7fb;background:radial-gradient(900px 500px at 15% -5%,#ff5ca855,transparent),radial-gradient(800px 500px at 90% 0,#7b5cff55,transparent),linear-gradient(160deg,#1b1035,#2b1245 55%,#120a2a);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px 14px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.5px}.logo span{background:linear-gradient(90deg,#ff8fc0,#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{opacity:.85;font-size:14px;margin-top:2px}
+button{cursor:pointer;border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:#ffffff1c;color:#fff;border:1px solid #ffffff33}
+button.primary{background:linear-gradient(90deg,#ff5ca8,#ff9a5c);color:#fff;border:0}
+button:hover{filter:brightness(1.15)}
+.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0006}
+.avatars{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center}
+.av{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:40px;border:3px solid #ffffff55}
+.av.a{background:linear-gradient(135deg,#ff5ca8,#ff9a5c)}.av.b{background:linear-gradient(135deg,#7b5cff,#00c2ff)}
+.heartlink{font-size:30px;animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.25)}}
+.big{font-size:44px;font-weight:900;text-align:center;line-height:1}
+.center{text-align:center}.muted{opacity:.8;font-size:13px}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:14px;border:1px solid #ffffff33;background:#00000033;color:#fff;margin:6px 0;font:inherit}
+textarea{min-height:74px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.post img{width:100%;border-radius:16px;display:block}
+.meta{font-size:12px;opacity:.75;margin:8px 0}
+.reacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.react{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px}
+.react.on{background:linear-gradient(90deg,#ff5ca8,#ff9a5c);border-color:transparent}
+.react svg{width:20px;height:20px}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.stars{font-size:20px;letter-spacing:3px;color:#ffd76b;text-align:center;word-break:break-all}
+h2{margin:4px 0 10px;font-size:20px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#ffffff1f;font-size:12px;margin:2px}
+#gate{max-width:520px;margin:8vh auto}
+.who{display:flex;gap:12px}.who button{flex:1;padding:18px;font-size:17px}
+footer{text-align:center;opacity:.7;font-size:13px;margin-top:26px}
+</style></head><body>
+<div class="wrap">
+<header><div><div class="logo">Just<span>Us</span>Two 💞</div><div class="tag" id="tagline"></div></div>
+<div class="row" style="flex:none"><button id="muteBtn"></button><button id="langBtn"></button></div></header>
+
+<section id="gate" class="card">
+<h2 class="center" id="gateTitle"></h2><p class="center muted" id="gateSub"></p>
+<div class="who"><button id="enterA"></button><button id="enterB"></button></div>
+<p class="center muted" id="gateNote"></p>
+</section>
+
+<main id="app" hidden>
+<section class="card">
+<div class="avatars"><div><div class="av a">🦊</div><b id="nameA"></b></div><div class="heartlink">💞</div><div><div class="av b">🦉</div><b id="nameB"></b></div></div>
+<div class="big" id="days"></div><p class="center muted" id="daysSub"></p>
+<div class="row"><label class="muted"><span id="startLbl"></span><input type="date" id="startDate"></label>
+<label class="muted"><span id="nextLbl"></span><input type="text" id="nextAnniv" readonly></label></div>
+<p class="center"><span class="pill" id="postingAs"></span></p>
+</section>
+
+<section class="card"><h2 id="constTitle"></h2><div class="stars" id="constStars"></div><p class="center muted" id="constSub"></p></section>
+
+<section class="card"><h2 id="newTitle"></h2>
+<textarea id="postText"></textarea>
+<div class="row"><select id="mood"></select><label class="muted"><span id="photoLbl"></span><input type="file" id="postPhoto" accept="image/*"></label></div>
+<button class="primary" id="publishBtn" style="width:100%"></button></section>
+
+<section class="card"><h2 id="musicTitle"></h2><p class="muted" id="musicSub"></p>
+<div id="ytBox"></div>
+<input id="ytUrl" placeholder="https://www.youtube.com/watch?v=...">
+<div class="row"><button id="ytBtn"></button><button id="demoSongBtn"></button></div>
+<textarea id="musicComment"></textarea>
+<button class="primary" id="musicSaveBtn" style="width:100%"></button>
+<div id="musicComments"></div></section>
+
+<section class="card"><h2 id="capsuleTitle"></h2><p class="muted" id="capsuleSub"></p>
+<textarea id="capsuleText"></textarea>
+<div class="row"><input type="date" id="capsuleDate"><button id="capsuleBtn"></button></div>
+<div id="capsuleList"></div></section>
+
+<section class="card"><h2 id="questionTitle"></h2><p id="dailyQ" style="font-size:18px"></p>
+<textarea id="answerText"></textarea><button class="primary" id="answerBtn" style="width:100%"></button></section>
+
+<h2 id="timelineTitle" style="margin-top:22px"></h2><div id="timeline"></div>
+<div class="row"><button id="exportBtn"></button><button id="switchBtn"></button></div>
+<footer id="foot"></footer>
+</main></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const scene=(c1,c2,emoji,label)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="640" cy="100" r="55" fill="#ffffff88"/><text x="400" y="240" font-size="110" text-anchor="middle">${emoji}</text><text x="400" y="330" font-size="34" fill="white" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`);
+const I={
+en:{tag:"A tiny social network for exactly two people. No followers. No audience. Just us two.",gate:"Who is opening our diary?",gateSub:"Demo diary of Alex & Maya — fictional couple. In the real version, only the two invited people can enter.",enterA:"🦊 I'm Alex",enterB:"🦉 I'm Maya",gateNote:"Private by design: everything stays in this browser in the demo.",daysSub:"days writing our story together",start:"Our story began on",next:"Next anniversary in",posting:"Posting as",constT:"✨ Our constellation",constS:"Every memory becomes a star. Watch our sky grow.",newT:"💌 Write today's page",ph:"Tell the other one about today… the small thing, the funny thing, the thing only you two understand.",photo:"Add a photo of us",publish:"Publish to our diary 💞",musicT:"🎵 Our song",musicS:"Paste the YouTube link of the song that is *ours*, or upload your own in the full version. Comment below it — why this song?",yt:"Put this song here",demo:"▶ Play our little demo tune",musicPh:"Why is this our song?",musicSave:"Save song + comment",capsT:"⏳ Time capsule",capsS:"Seal a message today; it only opens on the date you choose.",capsPh:"Dear future us…",capsBtn:"Seal capsule",qT:"🌙 Tonight's question",ansPh:"Your answer, just for the other heart…",ansBtn:"Answer in our diary",tl:"📖 Our timeline",exp:"⬇ Export our diary (backup)",sw:"Switch person",foot:"JustUsTwo — made for two hearts. Demo data is fictional; your real diary belongs only to you two.",moods:["☀️ Sunny day","🌧 Cozy rain","🎉 Celebration","🛋 Lazy & happy","🌙 Quiet night","💪 We did it!"],qs:["What small moment today do you want to remember forever?","When did you feel most loved this week?","What should our next little adventure be?","What song is playing in your head when you think of us?","What are you grateful for in us today?"],reacts:["Glow","Bloom","Spark","Moon"],locked:"🔒 Opens on",open:"Opened",daysWord:"days",today:"today! 🎉"},
+pt:{tag:"Uma mini rede social para exatamente duas pessoas. Sem seguidores. Sem plateia. Só nós dois.",gate:"Quem está abrindo nosso diário?",gateSub:"Diário de demonstração de Alex & Maya — casal fictício. Na versão real, só as duas pessoas convidadas entram.",enterA:"🦊 Sou o Alex",enterB:"🦉 Sou a Maya",gateNote:"Privado por desenho: na demo, tudo fica neste navegador.",daysSub:"dias escrevendo nossa história juntos",start:"Nossa história começou em",next:"Próximo aniversário em",posting:"Postando como",constT:"✨ Nossa constelação",constS:"Cada memória vira uma estrela. Veja nosso céu crescer.",newT:"💌 Escrever a página de hoje",ph:"Conte para o outro sobre hoje… a coisinha, a graça, aquilo que só vocês dois entendem.",photo:"Adicionar uma foto nossa",publish:"Publicar no nosso diário 💞",musicT:"🎵 Nossa música",musicS:"Cole o link do YouTube da música que é *a nossa*, ou suba a de vocês na versão completa. Comente abaixo — por que essa música?",yt:"Colocar essa música aqui",demo:"▶ Tocar nossa musiquinha demo",musicPh:"Por que essa é a nossa música?",musicSave:"Salvar música + comentário",capsT:"⏳ Cápsula do tempo",capsS:"Sele uma mensagem hoje; ela só abre na data que você escolher.",capsPh:"Queridos nós do futuro…",capsBtn:"Selar cápsula",qT:"🌙 Pergunta da noite",ansPh:"Sua resposta, só para o outro coração…",ansBtn:"Responder no nosso diário",tl:"📖 Nossa linha do tempo",exp:"⬇ Exportar nosso diário (backup)",sw:"Trocar de pessoa",foot:"JustUsTwo — feito para dois corações. Os dados da demo são fictícios; o diário de verdade é só de vocês dois.",moods:["☀️ Dia ensolarado","🌧 Chuva aconchegante","🎉 Comemoração","🛋 Preguiça feliz","🌙 Noite tranquila","💪 Conseguimos!"],qs:["Que momentinho de hoje você quer guardar para sempre?","Quando você se sentiu mais amado(a) nesta semana?","Qual deve ser nossa próxima pequena aventura?","Que música toca na sua cabeça quando pensa em nós?","Pelo que você é grato(a) em nós hoje?"],reacts:["Brilho","Flor","Faísca","Lua"],locked:"🔒 Abre em",open:"Abriu",daysWord:"dias",today:"hoje! 🎉"}};
+let lang=localStorage.jut_lang||'en', me=null, muted=localStorage.jut_muted==='1';
+let S=JSON.parse(localStorage.jut_state||'null')||{start:'2024-02-14',yt:'',posts:[
+ {who:'Alex',mood:0,img:scene('#ff5ca8','#ff9a5c','🌅','Our first sunset'),text:{en:'You laughed so hard the whole beach looked. I decided right there: this is my favorite sound.',pt:'Você riu tão alto que a praia inteira olhou. Decidi ali: esse é meu som favorito.'},date:'2024-02-14',reacts:[2,1,0,1]},
+ {who:'Maya',mood:3,img:scene('#7b5cff','#00c2ff','🧺','Picnic, attempt #3'),text:{en:'Third picnic, first one without rain. Your sandwiches are still terrible. I love them.',pt:'Terceiro piquenique, primeiro sem chuva. Seus sanduíches continuam terríveis. Eu amo.'},date:'2024-06-02',reacts:[1,2,1,0]},
+ {who:'Alex',mood:4,img:scene('#120a2a','#7b5cff','🌌','Stars & promises'),text:{en:'We named a star after us. Astronomers disagree, but they were not there.',pt:'Batizamos uma estrela com nosso nome. Os astrônomos discordam, mas eles não estavam lá.'},date:'2025-01-20',reacts:[2,0,2,2]}],
+musicComments:[{who:'Maya',text:{en:'This song was playing in the taxi the day we met. Now it is ours forever.',pt:'Essa música tocava no táxi no dia em que nos conhecemos. Agora é nossa para sempre.'}}],
+capsules:[{who:'Alex',date:'2027-02-14',text:{en:'If you are reading this, we made it to three years. Marry me again?',pt:'Se você está lendo isso, chegamos a três anos. Casa comigo de novo?'}}]};
+const save=()=>localStorage.jut_state=JSON.stringify(S);
+const t=()=>I[lang];
+const icons=['<svg viewBox="0 0 24 24"><path fill="#ffd76b" d="M12 2l2.4 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.6-.8z"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#ffe27a"/><g fill="#ff8fc0"><circle cx="12" cy="5" r="3.4"/><circle cx="18" cy="10" r="3.4"/><circle cx="16" cy="17" r="3.4"/><circle cx="8" cy="17" r="3.4"/><circle cx="6" cy="10" r="3.4"/></g></svg>','<svg viewBox="0 0 24 24"><path fill="#ffb86b" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>','<svg viewBox="0 0 24 24"><path fill="#cdb4ff" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>'];
+function jingle(){if(muted)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1047,784,1047].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.5);o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.55)})}catch(e){}}
+function ytId(u){const m=String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null}
+function daysTogether(){return Math.max(0,Math.floor((Date.now()-new Date(S.start+'T00:00'))/864e5))}
+function render(){const x=t();document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+$('tagline').textContent=x.tag;$('langBtn').textContent=lang==='en'?'🇧🇷 Português':'🇺🇸 English';
+$('muteBtn').textContent=muted?'🔇':'🔊';
+$('gateTitle').textContent=x.gate;$('gateSub').textContent=x.gateSub;$('enterA').textContent=x.enterA;$('enterB').textContent=x.enterB;$('gateNote').textContent=x.gateNote;
+$('nameA').textContent='Alex';$('nameB').textContent='Maya';
+const d=daysTogether();$('days').textContent=d.toLocaleString(lang==='pt'?'pt-BR':'en-US');$('daysSub').textContent=x.daysSub;
+$('startLbl').textContent=x.start;$('startDate').value=S.start;
+const now=new Date(),st=new Date(S.start+'T00:00');let nx=new Date(now.getFullYear(),st.getMonth(),st.getDate());if(nx<now)nx.setFullYear(nx.getFullYear()+1);
+const left=Math.ceil((nx-now)/864e5);$('nextLbl').textContent=x.next;$('nextAnniv').value=left===0?x.today:left+' '+x.daysWord;
+$('postingAs').textContent=x.posting+': '+(me||'—');
+$('constTitle').textContent=x.constT;$('constSub').textContent=x.constS;
+$('constStars').textContent='✦ '.repeat(Math.min(60,S.posts.length+S.capsules.length+S.musicComments.length));
+$('newTitle').textContent=x.newT;$('postText').placeholder=x.ph;$('photoLbl').textContent=x.photo;$('publishBtn').textContent=x.publish;
+$('mood').innerHTML=x.moods.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+$('musicTitle').textContent=x.musicT;$('musicSub').textContent=x.musicS;$('ytBtn').textContent=x.yt;$('demoSongBtn').textContent=x.demo;
+$('musicComment').placeholder=x.musicPh;$('musicSaveBtn').textContent=x.musicSave;
+$('ytBox').innerHTML=S.yt?`<iframe src="https://www.youtube.com/embed/${S.yt}" allowfullscreen title="Our song"></iframe>`:'';
+$('musicComments').innerHTML=S.musicComments.map(c=>`<p>💬 <b>${c.who}:</b> ${typeof c.text==='string'?c.text:c.text[lang]}</p>`).join('');
+$('capsuleTitle').textContent=x.capsT;$('capsuleSub').textContent=x.capsS;$('capsuleText').placeholder=x.capsPh;$('capsuleBtn').textContent=x.capsBtn;
+$('capsuleList').innerHTML=S.capsules.map(c=>{const open=new Date(c.date)<=new Date();return `<p>${open?'💌':'⏳'} <b>${c.who}</b> — ${open?(typeof c.text==='string'?c.text:c.text[lang]):x.locked+' '+c.date}</p>`}).join('');
+$('questionTitle').textContent=x.qT;$('dailyQ').textContent=x.qs[new Date().getDate()%x.qs.length];
+$('answerText').placeholder=x.ansPh;$('answerBtn').textContent=x.ansBtn;
+$('timelineTitle').textContent=x.tl;$('exportBtn').textContent=x.exp;$('switchBtn').textContent=x.sw;$('foot').textContent=x.foot;
+$('timeline').innerHTML=[...S.posts].reverse().map((p,ri)=>{const i=S.posts.length-1-ri;return `<article class="card post">${p.img?`<img src="${p.img}" alt="">`:''}<div class="meta">${p.who==='Alex'?'🦊':'🦉'} <b>${p.who}</b> · ${p.date} · ${x.moods[p.mood]||''}</div><p>${typeof p.text==='string'?p.text:p.text[lang]}</p><div class="reacts">${icons.map((ic,k)=>`<button class="react ${p.mine&&p.mine[k]?'on':''}" data-p="${i}" data-r="${k}">${ic}${x.reacts[k]} · ${p.reacts[k]}</button>`).join('')}</div></article>`}).join('');
+document.querySelectorAll('.react').forEach(b=>b.onclick=()=>{const p=S.posts[+b.dataset.p],k=+b.dataset.r;p.mine=p.mine||[0,0,0,0];p.mine[k]=p.mine[k]?0:1;p.reacts[k]+=p.mine[k]?1:-1;save();render()});}
+function enter(who){me=who;$('gate').hidden=true;$('app').hidden=false;jingle();render()}
+$('enterA').onclick=()=>enter('Alex');$('enterB').onclick=()=>enter('Maya');
+$('switchBtn').onclick=()=>{$('app').hidden=true;$('gate').hidden=false};
+$('langBtn').onclick=()=>{lang=lang==='en'?'pt':'en';localStorage.jut_lang=lang;render()};
+$('muteBtn').onclick=()=>{muted=!muted;localStorage.jut_muted=muted?'1':'0';render();if(!muted)jingle()};
+$('startDate').onchange=e=>{if(e.target.value){S.start=e.target.value;save();render()}};
+let pendingImg='';$('postPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>pendingImg=r.result;r.readAsDataURL(f)};
+$('publishBtn').onclick=()=>{const tx=$('postText').value.trim();if(!tx&&!pendingImg)return;S.posts.push({who:me,mood:+$('mood').value,img:pendingImg,text:tx,date:new Date().toISOString().slice(0,10),reacts:[0,0,0,0]});pendingImg='';$('postText').value='';save();render()};
+$('answerBtn').onclick=()=>{const tx=$('answerText').value.trim();if(!tx)return;S.posts.push({who:me,mood:4,img:'',text:'🌙 '+t().qs[new Date().getDate()%t().qs.length]+'\n'+tx,date:new Date().toISOString().slice(0,10),reacts:[0,0,0,0]});$('answerText').value='';save();render()};
+$('ytBtn').onclick=()=>{const id=ytId($('ytUrl').value);if(id){S.yt=id;save();render()}};
+$('musicSaveBtn').onclick=()=>{const id=ytId($('ytUrl').value);if(id)S.yt=id;const c=$('musicComment').value.trim();if(c)S.musicComments.push({who:me,text:c});$('musicComment').value='';save();render()};
+$('demoSongBtn').onclick=jingle;
+$('capsuleBtn').onclick=()=>{const tx=$('capsuleText').value.trim(),dt=$('capsuleDate').value;if(!tx||!dt)return;S.capsules.push({who:me,date:dt,text:tx});$('capsuleText').value='';save();render()};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S,null,2));a.download='justustwo-diary-backup.json';a.click()};
+render();
+</script></body></html>

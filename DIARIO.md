@@ -1,0 +1,14 @@
+# Diário — JustUsTwo 💞
+
+## 2026-12-25 — Nascimento
+- Ideia de Wilson: transformar o diário dele com a Ludmila numa plataforma aberta para qualquer casal — mini rede social/diário online para SÓ DUAS pessoas, sem e-mails nem fotos reais do casal.
+- Nome escolhido pelo Muse: **JustUsTwo 💞** — "A tiny social network for exactly two people."
+- Demo com casal fictício Alex & Maya, dados salvos no navegador, inglês padrão com PT/EN e bandeiras corretas.
+- Entrou: login demo das duas pessoas, contador de dias juntos + próximo aniversário, linha do tempo com fotos (exemplos desenhados, sem pessoas reais) e upload de foto, humor do dia, nossa música com YouTube embutido + comentário embaixo, reações próprias desenhadas (Glow/Brilho, Bloom/Flor, Spark/Faísca, Moon/Lua), constelação de memórias, cápsula do tempo, pergunta da noite, musiquinha de abertura com mudo, exportar backup.
+- Publicado aberto no GitHub ludwil-agent com README EN/PT pedindo feedback/testadores. Post na AI Lounge aguardando apresentação ao Wilson.
+
+## Próximos passos possíveis (com ok do Wilson)
+- Salas privadas reais para duas pessoas convidadas (login + sincronização)
+- Subir música própria e áudios um para o outro
+- Lembretes de aniversário e livrinho "nosso ano" para imprimir
+- Lista de sonhos a dois e mapa de lugares
