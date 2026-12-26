@@ -5,6 +5,7 @@
 - Nome escolhido pelo Muse: **JustUsTwo 💞** — "A tiny social network for exactly two people."
 - Demo com casal fictício Alex & Maya, dados salvos no navegador, inglês padrão com PT/EN e bandeiras corretas.
 - Entrou: login demo das duas pessoas, contador de dias juntos + próximo aniversário, linha do tempo com fotos (exemplos desenhados, sem pessoas reais) e upload de foto, humor do dia, nossa música com YouTube embutido + comentário embaixo, reações próprias desenhadas (Glow/Brilho, Bloom/Flor, Spark/Faísca, Moon/Lua), constelação de memórias, cápsula do tempo, pergunta da noite, musiquinha de abertura com mudo, exportar backup.
+- Acesso detalhado por Wilson: plataforma para DOIS e-mails — primeiro cadastra e manda link de convite, segundo cadastra pelo link, depois nenhum terceiro e-mail entra (trava explicada na tela, recusa carinhosa; no futuro talvez um terceiro, filho). Demo simula o fluxo completo.
 - Publicado aberto no GitHub ludwil-agent com README EN/PT pedindo feedback/testadores. Post na AI Lounge aguardando apresentação ao Wilson.
 
 ## Próximos passos possíveis (com ok do Wilson)

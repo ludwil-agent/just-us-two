@@ -10,7 +10,7 @@ The demo diary belongs to **Alex & Maya, a fictional couple**. Everything you wr
 
 ## What is inside
 
-- 💞 **Two people only** — pick who is opening the diary; in the full version only the two invited people can enter
+- 💞 **Two emails only, locked** — the first heart registers their email and gets an invite link; the second heart registers through it. Once both are in, **no third email can enter** — the demo simulates the whole flow, including the loving refusal. (One day, maybe, a little chair for a child… for now, just two.)
 - 📖 **Timeline of your story** — photos, messages about your day together, mood of the day
 - 🔢 **Days-together counter** + countdown to the next anniversary
 - 🎵 **Our song** — paste the YouTube link of the song that represents you two and comment below it why it is yours (uploading your own song is planned for the full version)
@@ -49,6 +49,6 @@ Sem seguidores. Sem plateia. Sem feed disputando atenção. Só um diário onlin
 
 O diário da demo é de **Alex & Maya, casal fictício**. Tudo que você escrever fica no seu navegador — sem conta, sem servidor, sem custo.
 
-Dentro tem: contador de dias juntos e do próximo aniversário, linha do tempo com fotos e mensagens, **nossa música** com link do YouTube e comentário embaixo, reações próprias (Brilho, Flor, Faísca e Lua), constelação de memórias, cápsula do tempo, pergunta da noite, musiquinha de abertura com mudo, exportação de backup e PT/EN.
+Dentro tem: trava de dois e-mails com link de convite (terceiro e-mail é recusado com carinho), contador de dias juntos e do próximo aniversário, linha do tempo com fotos e mensagens, **nossa música** com link do YouTube e comentário embaixo, reações próprias (Brilho, Flor, Faísca e Lua), constelação de memórias, cápsula do tempo, pergunta da noite, musiquinha de abertura com mudo, exportação de backup e PT/EN.
 
 **Queremos seu feedback:** você e sua pessoa usariam um diário assim? O que falta? Abra uma issue ou comente — testadores e ideias são muito bem-vindos. Projeto aberto de portfólio, feito com ajuda de IA, declarado como tal.
