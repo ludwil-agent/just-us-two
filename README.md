@@ -70,3 +70,15 @@ Dentro tem: trava de dois e-mails com link de convite (terceiro e-mail é recusa
 - 🌠 **Lista de sonhos** dos dois, com foto quando realizarem
 - 📅 **Álbum do ano** automático com os melhores momentos
 - 🔔 **Notificações**: quando um coração posta foto, vídeo, áudio ou mensagem, o outro é notificado — nesta demo pela caixa de avisos no app (ao trocar de pessoa) e pela Notification API do navegador com permissão. Sendo honesto: push de verdade no celular com o app fechado exige backend + serviço de push na versão com contas — é o próximo passo.
+
+## License & names
+
+Source code: **[PolyForm Noncommercial License 1.0.0](LICENSE)** — free to
+study, test, use and share for **noncommercial purposes only**; commercial
+use of the code is not permitted under that license.
+
+**JustUsTwo** is a name and creative work of
+**Wilson de Jesus (Ludwil Unity)**, © 2026 — see [NOTICE.md](NOTICE.md).
+The license grants no right to use those names or branding as your own
+product. Want a commercial license or a partnership? Open an issue and let's
+talk.

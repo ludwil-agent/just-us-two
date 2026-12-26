@@ -43,3 +43,10 @@ Wilson mandou print do celular: clicava em "Conhecer o aplicativo" e não saía 
 
 ## 2026-12-25 — cache do celular
 Wilson continuou vendo a tela antiga no Brave (print idêntico). Página publicada conferida: commit 739d4af no ar, código correto. Adicionado selo visível "versão 3" e link com ?v=3 para forçar versão nova sem limpar cache.
+
+## 2026-12-26 — Proteção de direitos 🔐
+A pedido de Wilson, o projeto foi protegido no mesmo padrão do
+PulseProtein: licença **PolyForm Noncommercial 1.0.0** (uso comercial do
+código proibido sem permissão dele) + `NOTICE.md` declarando nome/marca de
+Wilson de Jesus (Ludwil Unity), © 2026. Licença comercial ou parceria:
+abrir issue no GitHub.
