@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>JustUsTwo 💞 — a tiny social network for exactly two people</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap');
@@ -86,7 +86,7 @@ hr{border:0;border-top:1px solid var(--line)}
 <div class="row" style="flex:none"><button id="muteBtn"></button><button id="langBtn"></button></div></header>
 
 <section id="gate" class="card">
-<div class="hero"><div class="eyebrow">JustUsTwo · Est. for two</div>
+<div class="hero" id="hero"><div class="eyebrow">JustUsTwo · Est. for two</div>
 <h2 id="gateTitle"></h2><p id="gateSub"></p>
 <div class="script">just us two, always</div>
 <svg class="hills" viewBox="0 0 640 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#DDEDC8" d="M0 52 C120 18 220 70 340 44 C460 18 540 58 640 34 L640 86 L0 86 Z"/><path fill="#8FBF7A" opacity=".65" d="M0 68 C140 40 260 82 400 58 C500 42 580 66 640 54 L640 86 L0 86 Z"/><path fill="#ffffff" d="M0 84 C160 62 320 90 480 74 C560 66 610 78 640 72 L640 86 L0 86 Z"/></svg></div>
@@ -200,7 +200,8 @@ S.dreams=S.dreams&&S.dreams.length?S.dreams:[{text:{en:'Watch the sunrise from a
 S.surprises=S.surprises||[];S.notifs=S.notifs||[];
 const inviteParam=new URLSearchParams(location.search).get('invite');
 if(inviteParam)gateMode='create'; // invite link lands straight on the two-email path
-function renderGate(){$('choice').hidden=!!gateMode;$('backBtn').hidden=!gateMode;
+function toTop(){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
+function renderGate(){$('hero').hidden=!!gateMode;$('choice').hidden=!!gateMode;$('backBtn').hidden=!gateMode;
  $('exploreBox').hidden=gateMode!=='explore';$('createBox').hidden=gateMode!=='create';
  $('createWho').hidden=!(gateMode==='create'&&S.pair.emails.length>=2);}
 const otherOf=who=>who==='Alex'?'Maya':'Alex';
@@ -275,13 +276,13 @@ $('timelineTitle').textContent=x.tl;$('exportBtn').textContent=x.exp;$('switchBt
 $('timeline').innerHTML=[...S.posts].reverse().map((p,ri)=>{const i=S.posts.length-1-ri;return `<article class="card post">${p.img?`<img src="${p.img}" alt="">`:''}${p.video?`<video src="${p.video}" controls playsinline></video>`:''}${p.audio?`<canvas class="wave" width="800" height="112" data-wave="${i}"></canvas><audio src="${p.audio}" controls></audio>`:''}<div class="meta">${p.who==='Alex'?'🦊':'🦉'} <b>${p.who}</b> · ${p.date} · ${x.moods[p.mood]||''}</div><p>${esc(typeof p.text==='string'?p.text:p.text[lang])}</p><div class="reacts">${icons.map((ic,k)=>`<button class="react ${p.mine&&p.mine[k]?'on':''}" data-p="${i}" data-r="${k}">${ic}${x.reacts[k]} · ${p.reacts[k]}</button>`).join('')}</div></article>`}).join('');
 document.querySelectorAll('[data-wave]').forEach(cv=>drawWave(cv,S.posts[+cv.dataset.wave].peaks));
 document.querySelectorAll('.react').forEach(b=>b.onclick=()=>{const p=S.posts[+b.dataset.p],k=+b.dataset.r;p.mine=p.mine||[0,0,0,0];p.mine[k]=p.mine[k]?0:1;p.reacts[k]+=p.mine[k]?1:-1;save();render()});}
-function enter(who,isVisitor){me=who;visitor=!!isVisitor;$('gate').hidden=true;$('app').hidden=false;jingle();render();window.scrollTo({top:0})}
-$('exploreBtn').onclick=()=>{gateMode='explore';render();$('gate').scrollIntoView&&$('gate').scrollIntoView({behavior:'smooth',block:'start'})};
-$('createBtn').onclick=()=>{gateMode='create';render();$('gate').scrollIntoView&&$('gate').scrollIntoView({behavior:'smooth',block:'start'})};
-$('backBtn').onclick=()=>{gateMode=null;render()};
+function enter(who,isVisitor){me=who;visitor=!!isVisitor;$('gate').hidden=true;$('app').hidden=false;jingle();render();toTop()}
+$('exploreBtn').onclick=()=>{gateMode='explore';render();toTop()};
+$('createBtn').onclick=()=>{gateMode='create';render();toTop()};
+$('backBtn').onclick=()=>{gateMode=null;render();toTop()};
 $('enterA').onclick=()=>enter('Alex',true);$('enterB').onclick=()=>enter('Maya',true);
 $('enterA2').onclick=()=>enter('Alex',false);$('enterB2').onclick=()=>enter('Maya',false);
-$('switchBtn').onclick=()=>{$('app').hidden=true;$('gate').hidden=false;gateMode=visitor?'explore':(S.pair.emails.length>=2?'create':null);render();window.scrollTo({top:0,behavior:'smooth'})};
+$('switchBtn').onclick=()=>{$('app').hidden=true;$('gate').hidden=false;gateMode=visitor?'explore':(S.pair.emails.length>=2?'create':null);render();toTop()};
 $('langBtn').onclick=()=>{lang=lang==='en'?'pt':'en';localStorage.jut_lang=lang;render()};
 $('muteBtn').onclick=()=>{muted=!muted;localStorage.jut_muted=muted?'1':'0';render();if(!muted)jingle()};
 $('startDate').onchange=e=>{if(e.target.value){S.start=e.target.value;save();render()}};
