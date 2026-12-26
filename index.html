@@ -2,60 +2,94 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JustUsTwo 💞 — a tiny social network for exactly two people</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff7fb;background:radial-gradient(900px 500px at 15% -5%,#ff5ca855,transparent),radial-gradient(800px 500px at 90% 0,#7b5cff55,transparent),linear-gradient(160deg,#1b1035,#2b1245 55%,#120a2a);min-height:100vh}
-.wrap{max-width:860px;margin:auto;padding:18px 14px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:900;letter-spacing:-.5px}.logo span{background:linear-gradient(90deg,#ff8fc0,#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{opacity:.85;font-size:14px;margin-top:2px}
-button{cursor:pointer;border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:#ffffff1c;color:#fff;border:1px solid #ffffff33}
-button.primary{background:linear-gradient(90deg,#ff5ca8,#ff9a5c);color:#fff;border:0}
-button:hover{filter:brightness(1.15)}
-.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0006}
-.avatars{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center}
-.av{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:40px;border:3px solid #ffffff55}
-.av.a{background:linear-gradient(135deg,#ff5ca8,#ff9a5c)}.av.b{background:linear-gradient(135deg,#7b5cff,#00c2ff)}
-.heartlink{font-size:30px;animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.25)}}
-.big{font-size:44px;font-weight:900;text-align:center;line-height:1}
-.center{text-align:center}.muted{opacity:.8;font-size:13px}
-input,textarea,select{width:100%;padding:11px 13px;border-radius:14px;border:1px solid #ffffff33;background:#00000033;color:#fff;margin:6px 0;font:inherit}
-textarea{min-height:74px;resize:vertical}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap');
+:root{--deep:#2F5D3A;--deep2:#24492e;--leaf:#8FBF7A;--mist:#DDEDC8;--cream:#F8F9F3;--sky:#D9EEFF;--ink:#24382a;--soft:#5d7263;--line:#e3ead9}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);min-height:100vh;
+background:
+ radial-gradient(700px 340px at 85% -60px,#ffffffcc,transparent 60%),
+ radial-gradient(900px 480px at 10% -120px,var(--sky),transparent 65%),
+ linear-gradient(180deg,#eaf5ff 0,#f4f9ec 340px,var(--cream) 620px)}
+.wrap{max-width:880px;margin:auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 2px 14px}
+.logo{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;letter-spacing:.2px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.logo .leaf{width:26px;height:26px;flex:none}
+.logo span{font-style:italic;font-weight:600;color:var(--deep)}
+.logo .hearts{font-size:19px}
+.tag{color:var(--soft);font-size:13.5px;margin-top:3px;max-width:520px;line-height:1.45}
+button{cursor:pointer;border-radius:999px;padding:10px 18px;font-weight:600;font-family:inherit;font-size:14px;background:#fff;color:var(--deep);border:1.5px solid #cfe0c2;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px #2f5d3a22}
+button.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+button.primary:hover{background:var(--deep2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 12px 32px #2f5d3a14}
+h2{font-family:'Playfair Display',serif;font-weight:600;font-size:24px;margin:2px 0 12px;color:var(--ink)}
+h3{font-family:'Playfair Display',serif;font-weight:600;color:var(--deep)}
+.avatars{display:flex;align-items:center;gap:16px;justify-content:center;text-align:center}
+.av{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:40px;border:3px solid #fff;box-shadow:0 8px 20px #2f5d3a26}
+.av.a{background:linear-gradient(140deg,var(--mist),var(--leaf))}
+.av.b{background:linear-gradient(140deg,var(--sky),#a9d3f2)}
+.heartlink{font-size:28px;animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.22)}}
+.big{font-family:'Playfair Display',serif;font-size:58px;font-weight:700;text-align:center;line-height:1.05;color:var(--deep);margin-top:10px}
+.center{text-align:center}.muted{color:var(--soft);font-size:13.5px;line-height:1.5}
+input,textarea,select{width:100%;padding:12px 15px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);margin:6px 0;font:inherit;font-size:14.5px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--leaf);outline-offset:1px;background:#fff}
+textarea{min-height:76px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.post img{width:100%;border-radius:16px;display:block}
-.meta{font-size:12px;opacity:.75;margin:8px 0}
-.reacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.react{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px}
-.react.on{background:linear-gradient(90deg,#ff5ca8,#ff9a5c);border-color:transparent}
-.react svg{width:20px;height:20px}
-iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
-.stars{font-size:20px;letter-spacing:3px;color:#ffd76b;text-align:center;word-break:break-all}
-h2{margin:4px 0 10px;font-size:20px}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#ffffff1f;font-size:12px;margin:2px}
-#gate{max-width:560px;margin:8vh auto}
-.who{display:flex;gap:12px}.who button{flex:1;padding:18px;font-size:17px}
-.paths{display:grid;gap:12px;margin:16px 0}
-.path{padding:24px 20px;border-radius:22px;text-align:left;display:grid;gap:5px;width:100%}
-.path b{font-size:22px;line-height:1.15}.path small{font-size:14px;opacity:.92;font-weight:500;line-height:1.4}
-.pathIcon{font-size:32px;line-height:1}
-#backBtn{margin-bottom:10px}
-.post video{width:100%;border-radius:16px;display:block;background:#000}
-.wave{width:100%;height:56px;display:block;background:#00000033;border-radius:14px}
+.post img{width:100%;border-radius:18px;display:block}
+.meta{font-size:12.5px;color:var(--soft);margin:10px 0 4px}
+.post p{line-height:1.6}
+.reacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.react{display:flex;align-items:center;gap:6px;padding:7px 13px;font-size:13px;background:var(--cream)}
+.react.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.react svg{width:19px;height:19px}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px}
+.stars{font-size:19px;letter-spacing:3px;color:#7fae5f;text-align:center;word-break:break-all;line-height:1.7}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--mist);color:var(--deep2);font-size:12.5px;font-weight:600;margin:2px}
+#gate{max-width:640px;margin:4vh auto;position:relative;overflow:hidden;padding:0}
+.hero{position:relative;padding:44px 34px 30px;background:linear-gradient(180deg,#cfeaff 0,#e8f6ff 46%,#eef7e2 100%)}
+.hero .eyebrow{letter-spacing:.32em;font-size:11px;font-weight:700;color:var(--deep);text-transform:uppercase;margin-bottom:12px}
+.hero h2{font-size:42px;line-height:1.12;margin:0 0 10px;text-align:left}
+.hero h2 em{font-style:italic;color:var(--deep)}
+.hero p{color:#3d5546;line-height:1.6;margin:0;max-width:440px;text-align:left}
+.hero .script{font-family:'Great Vibes',cursive;font-size:34px;color:var(--deep);margin-top:14px}
+.hills{display:block;width:100%;height:86px;margin-top:22px}
+.gateBody{padding:8px 30px 30px;background:#fff}
+.who{display:flex;gap:12px}.who button{flex:1;padding:18px;font-size:16px}
+.paths{display:grid;gap:14px;margin:18px 0}
+.path{padding:24px 22px;border-radius:24px;text-align:left;display:grid;gap:5px;width:100%}
+.path b{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;line-height:1.15}
+.path small{font-size:14px;font-weight:400;line-height:1.5;opacity:.92}
+.pathIcon{font-size:30px;line-height:1}
+.path.primary small{color:#e7f3dd}
+#backBtn{margin-bottom:12px}
+.post video{width:100%;border-radius:18px;display:block;background:#10231a}
+.wave{width:100%;height:56px;display:block;background:var(--mist);border-radius:14px}
 audio{width:100%;margin-top:6px}
-#notifCard{border-color:#ffd76b88;background:linear-gradient(135deg,#ffd76b22,#ff5ca822)}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.album figure{margin:0}.album img,.album video{width:100%;height:110px;object-fit:cover;border-radius:14px}
-.album figcaption{font-size:12px;opacity:.85;margin-top:4px}
-.place{display:flex;gap:10px;align-items:flex-start}.place .pin{font-size:24px}
+#notifCard{border-color:#cfe0c2;background:linear-gradient(140deg,#f2f9e9,#eaf5ff)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.album figure{margin:0}.album img,.album video{width:100%;height:112px;object-fit:cover;border-radius:16px}
+.album figcaption{font-size:12px;color:var(--soft);margin-top:5px}
+.place{display:flex;gap:10px;align-items:flex-start;line-height:1.55}.place .pin{font-size:22px}
 .dream.done{opacity:.85}.dream.done b{text-decoration:line-through}
-.dream img{width:100%;border-radius:14px;margin-top:8px}
+.dream img{width:100%;border-radius:16px;margin-top:8px}
 .surpriseBox{text-align:center;font-size:44px;padding:10px}
-footer{text-align:center;opacity:.7;font-size:13px;margin-top:26px}
+#timelineTitle{font-size:30px;margin-top:30px}
+#dailyQ{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--deep2);line-height:1.45}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px;font-family:'Playfair Display',serif;font-style:italic}
+a{color:var(--deep);font-weight:600}
+hr{border:0;border-top:1px solid var(--line)}
+@media(max-width:560px){.hero{padding:34px 24px 22px}.hero h2{font-size:34px}.gateBody{padding:6px 20px 24px}.big{font-size:46px}.logo{font-size:27px}}
 </style></head><body>
 <div class="wrap">
-<header><div><div class="logo">Just<span>Us</span>Two 💞</div><div class="tag" id="tagline"></div></div>
+<header><div><div class="logo"><svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F5D3A" d="M20 4C11 4 4.5 9 4 18c-.1 1.2.9 2 2 1.9C14.5 19.4 20 13 20 4z"/><path fill="#8FBF7A" d="M6 18C8.5 12.5 13 8 18.5 5.6 14 9.6 9.6 14 6 18z"/></svg>Just<span>Us</span>Two <span class="hearts">💞</span></div><div class="tag" id="tagline"></div></div>
 <div class="row" style="flex:none"><button id="muteBtn"></button><button id="langBtn"></button></div></header>
 
 <section id="gate" class="card">
-<h2 class="center" id="gateTitle"></h2><p class="center muted" id="gateSub"></p>
+<div class="hero"><div class="eyebrow">JustUsTwo · Est. for two</div>
+<h2 id="gateTitle"></h2><p id="gateSub"></p>
+<div class="script">just us two, always</div>
+<svg class="hills" viewBox="0 0 640 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#DDEDC8" d="M0 52 C120 18 220 70 340 44 C460 18 540 58 640 34 L640 86 L0 86 Z"/><path fill="#8FBF7A" opacity=".65" d="M0 68 C140 40 260 82 400 58 C500 42 580 66 640 54 L640 86 L0 86 Z"/><path fill="#ffffff" d="M0 84 C160 62 320 90 480 74 C560 66 610 78 640 72 L640 86 L0 86 Z"/></svg></div>
+<div class="gateBody">
 <div id="choice" class="paths">
 <button id="exploreBtn" class="path primary"><span class="pathIcon">👀</span><b id="exploreTitle"></b><small id="exploreSub"></small></button>
 <button id="createBtn" class="path"><span class="pathIcon">💞</span><b id="createTitle"></b><small id="createSub"></small></button>
@@ -70,7 +104,7 @@ footer{text-align:center;opacity:.7;font-size:13px;margin-top:26px}
 <div class="who" id="createWho" hidden><button id="enterA2"></button><button id="enterB2"></button></div>
 </div>
 <p class="center muted" id="gateNote"></p>
-</section>
+</div></section>
 
 <main id="app" hidden>
 <section class="card" id="notifCard" hidden><h2 id="notifTitle"></h2><div id="notifList"></div>
@@ -142,9 +176,9 @@ en:{tag:"A tiny social network for exactly two people. No followers. No audience
 pt:{tag:"Uma mini rede social para exatamente duas pessoas. Sem seguidores. Sem plateia. Só nós dois.",gate:"Bem-vindo à nossa casinha 💞",gateSub:"Escolha como você quer entrar:",exploreT:"Conhecer o aplicativo",exploreS:"Visite o diário do casal de exemplo e veja tudo — sem precisar de e-mail.",createT:"Criar o nosso lugar",createS:"Para você e sua pessoa: dois e-mails, um link de convite e a porta trava para exatamente dois.",exploreNote:"Modo visita: você está espiando o diário fictício de Alex & Maya. Escolha um coração para olhar:",back:"← Voltar",visitorPill:"👀 Modo visita — casal de exemplo, sem e-mail",enterA:"🦊 Sou o Alex",enterB:"🦉 Sou a Maya",gateNote:"Privado por desenho: na demo, tudo fica neste navegador.",daysSub:"dias escrevendo nossa história juntos",start:"Nossa história começou em",next:"Próximo aniversário em",posting:"Postando como",constT:"✨ Nossa constelação",constS:"Cada memória vira uma estrela. Veja nosso céu crescer.",newT:"💌 Escrever a página de hoje",ph:"Conte para o outro sobre hoje… a coisinha, a graça, aquilo que só vocês dois entendem.",photo:"Adicionar uma foto nossa",publish:"Publicar no nosso diário 💞",musicT:"🎵 Nossa música",musicS:"Cole o link do YouTube da música que é *a nossa*, ou suba a de vocês na versão completa. Comente abaixo — por que essa música?",yt:"Colocar essa música aqui",demo:"▶ Tocar nossa musiquinha demo",musicPh:"Por que essa é a nossa música?",musicSave:"Salvar música + comentário",capsT:"⏳ Cápsula do tempo",capsS:"Sele uma mensagem hoje; ela só abre na data que você escolher.",capsPh:"Queridos nós do futuro…",capsBtn:"Selar cápsula",qT:"🌙 Pergunta da noite",ansPh:"Sua resposta, só para o outro coração…",ansBtn:"Responder no nosso diário",tl:"📖 Nossa linha do tempo",exp:"⬇ Exportar nosso diário (backup)",sw:"Trocar de pessoa",foot:"JustUsTwo — feito para dois corações. Os dados da demo são fictícios; o diário de verdade é só de vocês dois.",moods:["☀️ Dia ensolarado","🌧 Chuva aconchegante","🎉 Comemoração","🛋 Preguiça feliz","🌙 Noite tranquila","💪 Conseguimos!"],qs:["Que momentinho de hoje você quer guardar para sempre?","Quando você se sentiu mais amado(a) nesta semana?","Qual deve ser nossa próxima pequena aventura?","Que música toca na sua cabeça quando pensa em nós?","Pelo que você é grato(a) em nós hoje?"],reacts:["Brilho","Flor","Faísca","Lua"],locked:"🔒 Abre em",open:"Abriu",daysWord:"dias",today:"hoje! 🎉",pairT:"🔐 Este diário é de dois e-mails — e só dois",pair1:"Primeiro coração: cadastre seu e-mail e receba o link de convite para sua pessoa.",pairEmail:"seu@email.com",pairBtn1:"Criar nosso diário + link de convite",pairInvite:"Envie este link de convite para sua pessoa:",copy:"Copiar link",copied:"Copiado! 💌",pair2:"Segundo coração: você foi convidado(a)! Cadastre seu e-mail para entrar.",pairBtn2:"Entrar no nosso diário 💞",pairLocked:"🔒 Travado para dois: os dois corações já entraram. Nenhum terceiro e-mail entra — esta casinha tem exatamente duas cadeiras.",pairTry:"Tente um terceiro e-mail (só para ver a trava):",pairBtn3:"Tentar entrar",pairRefuse:"💞 Desculpe, este diário já tem seus dois corações. É uma casa para dois — nenhum terceiro e-mail pode entrar. (Um dia, quem sabe, uma cadeirinha para um filho… mas por enquanto, só nós dois.)",pairReset:"Reiniciar dupla da demo",haveInvite:"Recebi um link de convite",video:"🎬 Vídeo curtinho de hoje",audio:"🎙 Áudio de voz para o outro coração",rec:"● Gravar voz",recStop:"■ Parar gravação",recOn:"Gravando… fale do coração",recReady:"Voz pronta ✓ publique abaixo",recErr:"Microfone não disponível aqui — suba um arquivo de áudio",surpT:"🎁 Recado surpresa",surpS:"Deixe um recado que só aparece quando o outro coração abrir o aplicativo. Sem espiar!",surpPh:"Uma surpresa só para você…",surpBtn:"Esconder esta surpresa 🎁",surpWaiting:"🎁 Uma surpresa está esperando o outro coração abrir o aplicativo…",surpForYou:"Deixaram uma surpresa para você!",surpOpen:"Toque para abrir 🎁",placesT:"📍 Nossos lugares",placesS:"O mapa da nossa história — cada lugar que marcou a gente.",placeNamePh:"Nome do lugar (ex.: a praia onde nos conhecemos)",placeNotePh:"Por que esse lugar é nosso…",placeBtn:"Marcar este lugar 📍",mapLink:"Ver no mapa",dreamsT:"🌠 Nossa lista de sonhos",dreamsS:"Sonhos para dois. Quando um se realizar, marque e coloque a foto do momento.",dreamPh:"Um sonho para nós…",dreamBtn:"Adicionar sonho 🌠",dreamDone:"Realizamos! 🎉",dreamPhoto:"Foto do sonho realizado",albumT:"📅 Álbum do nosso ano",albumS:"Feito automaticamente com nossos melhores momentos — as páginas mais amadas de cada ano.",albumEmpty:"Poste memórias e o álbum se monta sozinho.",notifT:"🔔 Novidade do outro coração",notifEnable:"🔔 Ativar notificações no celular",notifClear:"Entendi ✓",notifNote:"Nesta demo o aviso aparece aqui e, com sua permissão, como notificação do navegador. O push de verdade no celular com o aplicativo fechado vem na versão com contas (serviço de push) — próximo passo.",notifPosted:"postou",kinds:{photo:"uma foto 📸",video:"um vídeo 🎬",audio:"um áudio de voz 🎙",message:"uma mensagem 💌",surprise:"uma surpresa 🎁",place:"um lugar 📍",dream:"um sonho 🌠",music:"nossa música 🎵"},notifOn:"Notificações ativadas 🔔",notifDenied:"Notificações bloqueadas nas configurações do navegador",mediaBig:"Esse arquivo é grande para o diário demo (armazenamento do navegador). Tente um clipe mais curto."}};
 let lang=localStorage.jut_lang||'en', me=null, muted=localStorage.jut_muted==='1', gateMode=null, visitor=false;
 let S=JSON.parse(localStorage.jut_state||'null')||{start:'2024-02-14',yt:'',posts:[
- {who:'Alex',mood:0,img:scene('#ff5ca8','#ff9a5c','🌅','Our first sunset'),text:{en:'You laughed so hard the whole beach looked. I decided right there: this is my favorite sound.',pt:'Você riu tão alto que a praia inteira olhou. Decidi ali: esse é meu som favorito.'},date:'2024-02-14',reacts:[2,1,0,1]},
- {who:'Maya',mood:3,img:scene('#7b5cff','#00c2ff','🧺','Picnic, attempt #3'),text:{en:'Third picnic, first one without rain. Your sandwiches are still terrible. I love them.',pt:'Terceiro piquenique, primeiro sem chuva. Seus sanduíches continuam terríveis. Eu amo.'},date:'2024-06-02',reacts:[1,2,1,0]},
- {who:'Alex',mood:4,img:scene('#120a2a','#7b5cff','🌌','Stars & promises'),text:{en:'We named a star after us. Astronomers disagree, but they were not there.',pt:'Batizamos uma estrela com nosso nome. Os astrônomos discordam, mas eles não estavam lá.'},date:'2025-01-20',reacts:[2,0,2,2]}],
+ {who:'Alex',mood:0,img:scene('#D9EEFF','#8FBF7A','🌅','Our first sunset'),text:{en:'You laughed so hard the whole beach looked. I decided right there: this is my favorite sound.',pt:'Você riu tão alto que a praia inteira olhou. Decidi ali: esse é meu som favorito.'},date:'2024-02-14',reacts:[2,1,0,1]},
+ {who:'Maya',mood:3,img:scene('#DDEDC8','#8FBF7A','🧺','Picnic, attempt #3'),text:{en:'Third picnic, first one without rain. Your sandwiches are still terrible. I love them.',pt:'Terceiro piquenique, primeiro sem chuva. Seus sanduíches continuam terríveis. Eu amo.'},date:'2024-06-02',reacts:[1,2,1,0]},
+ {who:'Alex',mood:4,img:scene('#274b63','#2F5D3A','🌌','Stars & promises'),text:{en:'We named a star after us. Astronomers disagree, but they were not there.',pt:'Batizamos uma estrela com nosso nome. Os astrônomos discordam, mas eles não estavam lá.'},date:'2025-01-20',reacts:[2,0,2,2]}],
 musicComments:[{who:'Maya',text:{en:'This song was playing in the taxi the day we met. Now it is ours forever.',pt:'Essa música tocava no táxi no dia em que nos conhecemos. Agora é nossa para sempre.'}}],
 capsules:[{who:'Alex',date:'2027-02-14',text:{en:'If you are reading this, we made it to three years. Marry me again?',pt:'Se você está lendo isso, chegamos a três anos. Casa comigo de novo?'}}]};
 const save=()=>{try{localStorage.jut_state=JSON.stringify(S)}catch(e){alert(t().mediaBig||'File too big for demo storage')}};
@@ -156,7 +190,7 @@ function daysTogether(){return Math.max(0,Math.floor((Date.now()-new Date(S.star
 
 S.pair=S.pair||{emails:[],code:''};
 S.places=S.places||[{name:'Sunset Beach',date:'2024-02-14',note:{en:'Where the first sunset happened.',pt:'Onde aconteceu o primeiro pôr do sol.'}},{name:'Old Town Café',date:'2024-03-09',note:{en:'Our table by the window.',pt:'Nossa mesa na janela.'}}];
-S.dreams=S.dreams||[{text:{en:'Watch the sunrise from a mountain together',pt:'Ver o nascer do sol de uma montanha juntos'},done:false,img:''},{text:{en:'Dance in the rain, no umbrella',pt:'Dançar na chuva, sem guarda-chuva'},done:true,img:scene('#00c2ff','#7b5cff','🌧','Danced!')}];
+S.dreams=S.dreams||[{text:{en:'Watch the sunrise from a mountain together',pt:'Ver o nascer do sol de uma montanha juntos'},done:false,img:''},{text:{en:'Dance in the rain, no umbrella',pt:'Dançar na chuva, sem guarda-chuva'},done:true,img:scene('#D9EEFF','#5d8a6b','🌧','Danced!')}];
 S.surprises=S.surprises||[];S.notifs=S.notifs||[];
 const inviteParam=new URLSearchParams(location.search).get('invite');
 if(inviteParam)gateMode='create'; // invite link lands straight on the two-email path
@@ -166,16 +200,16 @@ function renderGate(){$('choice').hidden=!!gateMode;$('backBtn').hidden=!gateMod
 const otherOf=who=>who==='Alex'?'Maya':'Alex';
 function notify(kind){if(!me)return;const to=otherOf(me);S.notifs.push({to,from:me,kind,at:new Date().toISOString(),read:false});
  try{if('Notification'in window&&Notification.permission==='granted'){new Notification('JustUsTwo 💞',{body:me+' '+t().notifPosted+' '+t().kinds[kind]})}}catch(e){}}
-function drawWave(cv,peaks){if(!cv||!peaks)return;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);const n=peaks.length,w=cv.width/n;c.fillStyle='#ff8fc0';peaks.forEach((v,i)=>{const h=Math.max(4,v*cv.height*.92);c.beginPath();c.roundRect(i*w+1,(cv.height-h)/2,w-2,h,3);c.fill()})}
+function drawWave(cv,peaks){if(!cv||!peaks)return;const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);const n=peaks.length,w=cv.width/n;c.fillStyle='#2F5D3A';peaks.forEach((v,i)=>{const h=Math.max(4,v*cv.height*.92);c.beginPath();c.roundRect(i*w+1,(cv.height-h)/2,w-2,h,3);c.fill()})}
 async function peaksFromBlob(blob){try{const buf=await blob.arrayBuffer();const ctx=new(window.AudioContext||window.webkitAudioContext)();const dec=await ctx.decodeAudioData(buf);const ch=dec.getChannelData(0),N=48,step=Math.floor(ch.length/N),out=[];for(let i=0;i<N;i++){let m=0;for(let j=0;j<step;j+=Math.max(1,Math.floor(step/50)))m=Math.max(m,Math.abs(ch[i*step+j]||0));out.push(Math.min(1,m*1.4))}return out}catch(e){return Array.from({length:48},(_,i)=>.25+.55*Math.abs(Math.sin(i*1.7)))}}
 function renderPair(){const x=t(),box=$('pairBox');if(!box)return;const e=S.pair.emails;
- if(e.length===0){box.innerHTML=`<h3>${x.pairT}</h3><p class="muted">${x.pair1}</p><input id="pairEmail" type="email" placeholder="${x.pairEmail}"><button class="primary" id="pairBtn" style="width:100%">${x.pairBtn1}</button><hr style="border-color:#ffffff22">`;
+ if(e.length===0){box.innerHTML=`<h3>${x.pairT}</h3><p class="muted">${x.pair1}</p><input id="pairEmail" type="email" placeholder="${x.pairEmail}"><button class="primary" id="pairBtn" style="width:100%">${x.pairBtn1}</button><hr style="border-color:#e3ead9">`;
   $('pairBtn').onclick=()=>{const v=$('pairEmail').value.trim();if(!v.includes('@'))return;S.pair.emails=[v];S.pair.code=Math.random().toString(36).slice(2,9);save();render()};}
  else if(e.length===1){const link=location.origin+location.pathname+'?invite='+S.pair.code;
-  box.innerHTML=`<h3>${x.pairT}</h3><p>🦊 <b>${e[0]}</b> ✓</p><p class="muted">${x.pairInvite}</p><input id="inviteLink" readonly value="${link}"><button id="copyBtn" style="width:100%">${x.copy}</button><p class="muted">${x.pair2}</p><input id="pairEmail2" type="email" placeholder="${x.pairEmail}"><button class="primary" id="pairBtn2" style="width:100%">${x.pairBtn2}</button><hr style="border-color:#ffffff22">`;
+  box.innerHTML=`<h3>${x.pairT}</h3><p>🦊 <b>${e[0]}</b> ✓</p><p class="muted">${x.pairInvite}</p><input id="inviteLink" readonly value="${link}"><button id="copyBtn" style="width:100%">${x.copy}</button><p class="muted">${x.pair2}</p><input id="pairEmail2" type="email" placeholder="${x.pairEmail}"><button class="primary" id="pairBtn2" style="width:100%">${x.pairBtn2}</button><hr style="border-color:#e3ead9">`;
   $('copyBtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('copyBtn').textContent=x.copied};
   $('pairBtn2').onclick=()=>{const v=$('pairEmail2').value.trim();if(!v.includes('@')||v===e[0])return;S.pair.emails.push(v);save();render()};}
- else{box.innerHTML=`<h3>${x.pairT}</h3><p>🦊 <b>${e[0]}</b> ✓ &nbsp; 🦉 <b>${e[1]}</b> ✓</p><p class="muted">${x.pairLocked}</p><p class="muted">${x.pairTry}</p><div class="row"><input id="pairEmail3" type="email" placeholder="${x.pairEmail}"><button id="pairBtn3">${x.pairBtn3}</button></div><p id="pairMsg"></p><button id="pairReset" style="font-size:12px">${x.pairReset}</button><hr style="border-color:#ffffff22">`;
+ else{box.innerHTML=`<h3>${x.pairT}</h3><p>🦊 <b>${e[0]}</b> ✓ &nbsp; 🦉 <b>${e[1]}</b> ✓</p><p class="muted">${x.pairLocked}</p><p class="muted">${x.pairTry}</p><div class="row"><input id="pairEmail3" type="email" placeholder="${x.pairEmail}"><button id="pairBtn3">${x.pairBtn3}</button></div><p id="pairMsg"></p><button id="pairReset" style="font-size:12px">${x.pairReset}</button><hr style="border-color:#e3ead9">`;
   $('pairBtn3').onclick=()=>{$('pairMsg').textContent=x.pairRefuse};
   $('pairReset').onclick=()=>{S.pair={emails:[],code:''};save();render()};}}
 function render(){renderPair();renderGate();const x=t();document.documentElement.lang=lang==='pt'?'pt-BR':'en';
@@ -210,9 +244,9 @@ $('surpriseInbox').innerHTML=mySurp.map(u=>`<div class="surpriseBox">🎁</div><
 document.querySelectorAll('[data-surp]').forEach(b=>b.onclick=()=>{const u=S.surprises[+b.dataset.surp];u.seen=true;save();$('surpriseInbox').innerHTML=`<div class="card" style="text-align:center"><div class="surpriseBox">💞</div><p style="font-size:18px">${u.text}</p><p class="muted">— ${u.from}</p></div>`});
 $('surpriseStatus').textContent=S.surprises.some(u=>u.from===me&&!u.seen)?x.surpWaiting:'';
 $('placesTitle').textContent=x.placesT;$('placesSub').textContent=x.placesS;$('placeName').placeholder=x.placeNamePh;$('placeNote').placeholder=x.placeNotePh;$('placeBtn').textContent=x.placeBtn;
-$('placesList').innerHTML=S.places.map(pl=>`<div class="place"><div class="pin">📍</div><div><b>${pl.name}</b> <span class="muted">${pl.date||''}</span><br>${typeof pl.note==='string'?pl.note:(pl.note[lang]||'')} <a href="https://www.google.com/maps/search/${encodeURIComponent(pl.name)}" target="_blank" rel="noopener" style="color:#ffc46b">${x.mapLink}</a></div></div>`).join('<hr style="border-color:#ffffff1c">');
+$('placesList').innerHTML=S.places.map(pl=>`<div class="place"><div class="pin">📍</div><div><b>${pl.name}</b> <span class="muted">${pl.date||''}</span><br>${typeof pl.note==='string'?pl.note:(pl.note[lang]||'')} <a href="https://www.google.com/maps/search/${encodeURIComponent(pl.name)}" target="_blank" rel="noopener" style="color:#2F5D3A">${x.mapLink}</a></div></div>`).join('<hr style="border-color:#e3ead9">');
 $('dreamsTitle').textContent=x.dreamsT;$('dreamsSub').textContent=x.dreamsS;$('dreamText').placeholder=x.dreamPh;$('dreamBtn').textContent=x.dreamBtn;
-$('dreamsList').innerHTML=S.dreams.map((d,i)=>`<div class="dream ${d.done?'done':''}"><label><input type="checkbox" data-dream="${i}" ${d.done?'checked':''} style="width:auto"> <b>${typeof d.text==='string'?d.text:d.text[lang]}</b></label>${d.done?` <span class="pill">${x.dreamDone}</span>`:''}${d.img?`<img src="${d.img}" alt="">`:''}${d.done&&!d.img?`<label class="muted">${x.dreamPhoto}<input type="file" accept="image/*" data-dreamphoto="${i}"></label>`:''}</div>`).join('<hr style="border-color:#ffffff1c">');
+$('dreamsList').innerHTML=S.dreams.map((d,i)=>`<div class="dream ${d.done?'done':''}"><label><input type="checkbox" data-dream="${i}" ${d.done?'checked':''} style="width:auto"> <b>${typeof d.text==='string'?d.text:d.text[lang]}</b></label>${d.done?` <span class="pill">${x.dreamDone}</span>`:''}${d.img?`<img src="${d.img}" alt="">`:''}${d.done&&!d.img?`<label class="muted">${x.dreamPhoto}<input type="file" accept="image/*" data-dreamphoto="${i}"></label>`:''}</div>`).join('<hr style="border-color:#e3ead9">');
 document.querySelectorAll('[data-dream]').forEach(c=>c.onchange=()=>{S.dreams[+c.dataset.dream].done=c.checked;if(c.checked)notify('dream');save();render()});
 document.querySelectorAll('[data-dreamphoto]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.dreams[+inp.dataset.dreamphoto].img=r.result;save();render()};r.readAsDataURL(f)});
 // year album: best moments per year
@@ -220,7 +254,7 @@ const years={};S.posts.forEach(po=>{const y=(po.date||'').slice(0,4);if(y)(years
 const yearKeys=Object.keys(years).sort().reverse();
 $('albumTitle').textContent=x.albumT;$('albumSub').textContent=x.albumS;
 $('albumBox').innerHTML=yearKeys.length?yearKeys.map(y=>{const best=[...years[y]].sort((a,b)=>b.reacts.reduce((m,n)=>m+n,0)-a.reacts.reduce((m,n)=>m+n,0)).slice(0,6);
- return `<h3>${y} 💞</h3><div class="album">${best.map(po=>`<figure>${po.video?`<video src="${po.video}" muted playsinline></video>`:po.img?`<img src="${po.img}" alt="">`:`<div style="height:110px;display:grid;place-items:center;font-size:40px;background:#ffffff14;border-radius:14px">${po.audio?'🎙':'💌'}</div>`}<figcaption>${po.who} · ${po.date} · ❤ ${po.reacts.reduce((m,n)=>m+n,0)}</figcaption></figure>`).join('')}</div>`}).join(''):`<p class="muted">${x.albumEmpty}</p>`;
+ return `<h3>${y} 💞</h3><div class="album">${best.map(po=>`<figure>${po.video?`<video src="${po.video}" muted playsinline></video>`:po.img?`<img src="${po.img}" alt="">`:`<div style="height:110px;display:grid;place-items:center;font-size:40px;background:#DDEDC8;border-radius:14px">${po.audio?'🎙':'💌'}</div>`}<figcaption>${po.who} · ${po.date} · ❤ ${po.reacts.reduce((m,n)=>m+n,0)}</figcaption></figure>`).join('')}</div>`}).join(''):`<p class="muted">${x.albumEmpty}</p>`;
 // notifications inbox
 const mine=S.notifs.filter(n=>n.to===me&&!n.read);
 $('notifCard').hidden=!me;
