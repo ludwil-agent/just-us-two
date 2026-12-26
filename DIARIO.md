@@ -22,3 +22,18 @@ Wilson aprovou deixar claro para quem chega: tela inicial agora tem dois caminho
 
 ## 2026-12-25 (noite) — novo visual natureza/creme
 Wilson não gostou do layout escuro neon e mandou uma referência visual: aplicar o design (paleta verde natureza #2F5D3A/#8FBF7A/#DDEDC8, creme #F8F9F3, céu suave #D9EEFF, curvas orgânicas de colinas, cards arredondados claros, botões pílula verde-escuros), sem copiar marca/textos da referência — só inspiração de estilo, conteúdo continua JustUsTwo. Fontes românticas como as do diário Wilson & Ludmila: Playfair Display nos títulos, Great Vibes no acento manuscrito, Inter no corpo. Entrada virou hero céu→colinas com os dois caminhos; tema claro moderno, sem cara de IA. Todas as funções mantidas (dois caminhos, trava de dois e-mails, foto/vídeo/áudio, surpresa, lugares, sonhos, álbum, notificações, PT/EN com bandeiras). Testes estruturais: sintaxe JS OK, todos os IDs do JS presentes, funções-chave conferidas, sem marca/texto da referência e sem dados pessoais. Publicado no mesmo link; AI Lounge não postado nesta rodada.
+
+## 2026-12-25 (noite) — correção do clique "Conhecer o aplicativo" + revisão completa
+Wilson clicou em "Conhecer o aplicativo" e nada abria. Causa encontrada e reproduzida em teste automatizado (jsdom): as regras de layout do novo visual (`.paths{display:grid}`, `.who{display:flex}`, `.pill`, `.wave`) venciam o atributo `hidden` do HTML. Ao clicar, os dois caminhos grandes continuavam na tela e a caixa de entrada abria embaixo deles, fora da vista no celular — parecia que nada acontecia. O mesmo defeito deixava os botões "Sou o Alex/Sou a Maya" visíveis antes de completar os dois e-mails (furando a trava), o selo de modo visita sempre visível e a onda de áudio em branco sempre na tela. Correção: `[hidden]{display:none!important}` + rolagem suave até a caixa ao escolher o caminho.
+
+Revisão completa de ponta a ponta simulando cliques (63 testes, todos passando): conhecer/visita, criar, convite (código certo/errado), trava de terceiro e-mail, login dos dois, postar mensagem/foto/vídeo/áudio/gravação de voz, reações, música YouTube + comentário, cápsula (futura travada e vencida abrindo), pergunta da noite, surpresa, lugares, sonhos + foto, álbum do ano, notificações (ver/ativar/limpar), constelação, contador/data, PT/EN e bandeiras, musiquinha/mudo, exportar, reset da dupla, estado antigo/corrompido no navegador.
+
+Outras falhas corrigidas na revisão:
+- Onda de áudio quebrava em navegador sem `roundRect` (fallback adicionado)
+- Musiquinha demo não tocava no mudo mesmo com clique explícito em "tocar"
+- E-mail inválido/igual ao do primeiro coração e link do YouTube inválido falhavam em silêncio (agora avisam, PT/EN); convite com código errado agora bloqueia
+- Texto digitado pelo usuário entrava sem escape no HTML (XSS local) — escapado em posts, comentários, cápsula, surpresa, lugares e sonhos
+- Publicar antes de a foto/vídeo terminar de ler perdia a mídia (agora espera); arquivo grande (>3,5 MB) avisa antes de travar o armazenamento; inputs de arquivo limpam após publicar
+- Trocar idioma apagava e-mail digitado e humor escolhido; render recarregava o vídeo do YouTube a cada ação
+- "Trocar de pessoa" voltava para a tela errada; foto+vídeo no mesmo post mostravam só o vídeo; cápsula não notificava o outro coração; backup exportado levava os e-mails da dupla (removidos)
+Publicado no mesmo link; AI Lounge não postado nesta rodada.
