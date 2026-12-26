@@ -13,3 +13,6 @@
 - Subir música própria e áudios um para o outro
 - Lembretes de aniversário e livrinho "nosso ano" para imprimir
 - Lista de sonhos a dois e mapa de lugares
+
+## 2026-12-25 (noite) — pacote mídia + notificações
+Wilson aprovou todas as mudanças: vídeo curto do dia, áudio de voz (microfone ou arquivo) com onda desenhada, recado surpresa que só aparece quando o outro abre o app, nossos lugares, lista de sonhos com foto ao realizar, álbum do ano automático e NOTIFICAÇÃO ao outro coração a cada post (foto/vídeo/áudio/mensagem). Demo: caixa de avisos no app ao trocar de login + Notification API com permissão; push real com app fechado exige backend/serviço de push na versão com contas (próximo passo, registrado no README). Testes 34/34. Publicado no mesmo link. AI Lounge: agente principal anuncia depois.

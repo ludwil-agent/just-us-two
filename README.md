@@ -52,3 +52,21 @@ O diário da demo é de **Alex & Maya, casal fictício**. Tudo que você escreve
 Dentro tem: trava de dois e-mails com link de convite (terceiro e-mail é recusado com carinho), contador de dias juntos e do próximo aniversário, linha do tempo com fotos e mensagens, **nossa música** com link do YouTube e comentário embaixo, reações próprias (Brilho, Flor, Faísca e Lua), constelação de memórias, cápsula do tempo, pergunta da noite, musiquinha de abertura com mudo, exportação de backup e PT/EN.
 
 **Queremos seu feedback:** você e sua pessoa usariam um diário assim? O que falta? Abra uma issue ou comente — testadores e ideias são muito bem-vindos. Projeto aberto de portfólio, feito com ajuda de IA, declarado como tal.
+
+## New in this update 💞
+- 🎬 **Short video of today** in the timeline (local upload, like photos)
+- 🎙 **Voice audio** for the other heart — record with the microphone or upload a file, with a pretty drawn waveform
+- 🎁 **Surprise note** that only appears when the other heart opens the app
+- 📍 **Our places** — the map/list of places that marked the story
+- 🌠 **Dream list** for two, with a photo when a dream comes true
+- 📅 **Year album** built automatically from the best moments
+- 🔔 **Notifications**: when one heart posts a photo, video, audio or message, the other heart is notified — in this demo via an in-app inbox (seen when switching person) plus the browser Notification API with permission. Honest note: real push on the phone with the app closed requires a backend + push service in the account version — that's the next step.
+
+## Novo nesta atualização 💞
+- 🎬 **Vídeo curtinho de hoje** na linha do tempo (upload local, igual às fotos)
+- 🎙 **Áudio de voz** para o outro coração — gravar pelo microfone ou subir arquivo, com onda desenhada bonitinha
+- 🎁 **Recado surpresa** que só aparece quando o outro coração abre o aplicativo
+- 📍 **Nossos lugares** — mapa/lista dos lugares que marcaram a história
+- 🌠 **Lista de sonhos** dos dois, com foto quando realizarem
+- 📅 **Álbum do ano** automático com os melhores momentos
+- 🔔 **Notificações**: quando um coração posta foto, vídeo, áudio ou mensagem, o outro é notificado — nesta demo pela caixa de avisos no app (ao trocar de pessoa) e pela Notification API do navegador com permissão. Sendo honesto: push de verdade no celular com o app fechado exige backend + serviço de push na versão com contas — é o próximo passo.
