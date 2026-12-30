@@ -57,3 +57,5 @@ nasceu feito para casais (veio da vida dele com a noiva); mais para frente, quem
 sabe, reformular para família — cada pessoa com seu login fechado, só a família
 dentro, ninguém de fora usando. Por enquanto o limite de exatamente dois é o
 coração do produto e NÃO muda agora.
+
+- 2026-12-30: Botão discreto "💚 Support the creator" para https://ko-fi.com/ludwilunity (aprovado por Wilson; apoio voluntário via Ko-fi/PayPal).
